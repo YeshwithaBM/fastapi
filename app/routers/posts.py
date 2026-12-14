@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 from .. import models, schemas, Oauth2
 from fastapi import  Response, status , HTTPException , Depends, APIRouter
 from sqlalchemy.orm import Session
@@ -11,9 +11,10 @@ router = APIRouter(
 
 @router.get("/",  response_model=List[schemas.Post])
 def get_posts(db: Session = Depends(get_db),
-              current_user :  models.User = Depends(Oauth2.get_current_user)):
+              current_user :  models.User = Depends(Oauth2.get_current_user)
+              , Limit : int =10,skip: int =10, search: Optional[str]=""):
     print(current_user.email)
-    posts= db.query(models.Post).all()
+    posts= db.query(models.Post).filter(models.Post.content.contains(search)).limit(Limit).all()
     return posts 
 
 
