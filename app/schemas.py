@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 from pydantic.types import conint
+
 class PostBase(BaseModel):
     title: str
     content: str 
@@ -25,6 +26,12 @@ class Post(PostBase):
     owner_id: int
     owner : UserOut
 
+    class Config:
+        orm_mode = True
+
+class PostOut(BaseModel):
+    Post: Post
+    votes: int
     class Config:
         orm_mode = True
 
